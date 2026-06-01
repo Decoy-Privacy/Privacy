@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Decoy · Configuración</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header class="ohead">
+      <div class="brand">
+        <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true">
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#3b82f6"/>
+          </linearGradient></defs>
+          <path d="M16 2 L27 7 V16 C27 23 22 28 16 30 C10 28 5 23 5 16 V7 Z" fill="none" stroke="url(#g)" stroke-width="2"/>
+          <circle cx="16" cy="15" r="6" fill="none" stroke="url(#g)" stroke-width="2"/>
+          <circle cx="19" cy="18" r="2.3" fill="#22d3ee"/>
+        </svg>
+        <div>
+          <h1>DECOY</h1>
+          <p class="tagline">Tus datos reales, solo para ti.</p>
+        </div>
+      </div>
+      <div class="sysstatus" id="sysstatus"><span class="dot"></span><span id="statusText">PROTEGIDO</span></div>
+    </header>
+
+    <!-- ESTADO GENERAL -->
+    <section class="block">
+      <h2>Estado general</h2>
+      <div class="line">
+        <div>
+          <strong id="masterState">Protección activada</strong>
+          <p class="muted">Activa o pausa Decoy en toda tu navegación.</p>
+        </div>
+        <button class="switch on" id="masterSwitch" aria-label="Interruptor maestro"><span class="knob"></span></button>
+      </div>
+      <div class="metrics" id="metrics">
+        <div class="m"><span class="mn" id="mTrackers">0</span><span class="ml">Rastreadores bloqueados</span></div>
+        <div class="m"><span class="mn" id="mDecoys">0</span><span class="ml">Señuelos entregados</span></div>
+        <div class="m"><span class="mn" id="mCookies">0</span><span class="ml">Cookies neutralizadas</span></div>
+        <div class="m"><span class="mn" id="mTrackerDefs">0</span><span class="ml">Rastreadores en la lista</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-ghost" id="resetStats">Reiniciar contadores</button>
+        <button class="btn btn-ghost" id="clearLog">Limpiar registro de transparencia</button>
+      </div>
+    </section>
+
+    <!-- MIS DATOS -->
+    <section class="block">
+      <h2>Mis datos por defecto</h2>
+      <p class="muted">Base con la que Decoy fabrica los señuelos. Nunca se envían tus datos reales a sitios no confiables.</p>
+
+      <div class="segmented" id="modeSeg">
+        <button class="seg" data-mode="random">Aleatorio por sitio</button>
+        <button class="seg" data-mode="fixed">Datos fijos</button>
+      </div>
+
+      <div class="grid2">
+        <div class="field"><label>Nombre</label><input class="input" id="dName" type="text" /></div>
+        <div class="field"><label>Email</label><input class="input" id="dEmail" type="email" /></div>
+        <div class="field"><label>Teléfono</label><input class="input" id="dPhone" type="tel" /></div>
+        <div class="field"><label>Ciudad</label><input class="input" id="dCity" type="text" /></div>
+        <div class="field"><label>Código postal</label><input class="input" id="dPostal" type="text" /></div>
+        <div class="field"><label>Fecha de nacimiento</label><input class="input" id="dBirth" type="date" /></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="dSave">Guardar datos</button>
+        <button class="btn btn-ghost" id="dRegen">⟳ Regenerar señuelos</button>
+      </div>
+
+      <div class="preview-block">
+        <div class="line">
+          <label class="muted" style="margin:0">Probar señuelo para un dominio:</label>
+        </div>
+        <div class="line">
+          <input class="input" id="testDomain" type="text" value="tienda-ejemplo.com" />
+          <button class="btn btn-ghost" id="testBtn">Previsualizar</button>
+        </div>
+        <div class="preview-grid" id="previewGrid"></div>
+      </div>
+    </section>
+
+    <footer class="ofoot">
+      <span>Decoy v1.0.0 · Sigilo · Protección · Transparencia</span>
+    </footer>
+  </div>
+
+  <script src="identity.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

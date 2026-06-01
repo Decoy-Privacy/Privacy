@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Decoy</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- ===================== ENCABEZADO ===================== -->
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#22d3ee"/>
+            <stop offset="1" stop-color="#3b82f6"/>
+          </linearGradient>
+        </defs>
+        <path d="M16 2 L27 7 V16 C27 23 22 28 16 30 C10 28 5 23 5 16 V7 Z"
+              fill="none" stroke="url(#g)" stroke-width="2"/>
+        <circle cx="16" cy="15" r="6" fill="none" stroke="url(#g)" stroke-width="2"/>
+        <circle cx="19" cy="18" r="2.3" fill="#22d3ee"/>
+      </svg>
+      <div class="brand-text">
+        <span class="brand-name">DECOY</span>
+        <span class="brand-tag">Tus datos reales, solo para ti.</span>
+      </div>
+    </div>
+    <div class="sysstatus" id="sysstatus">
+      <span class="dot" id="statusDot"></span>
+      <span id="statusText">PROTEGIDO</span>
+    </div>
+  </header>
+
+  <!-- ===================== PESTAÑAS ===================== -->
+  <nav class="tabs" role="tablist">
+    <button class="tab is-active" data-tab="principal" role="tab">Principal</button>
+    <button class="tab" data-tab="sitios" role="tab">Sitios seguros</button>
+    <button class="tab" data-tab="transparencia" role="tab">Transparencia</button>
+    <button class="tab" data-tab="datos" role="tab">Mis datos</button>
+    <span class="tab-underline" id="tabUnderline"></span>
+  </nav>
+
+  <main class="panels">
+
+    <!-- ---------- PRINCIPAL ---------- -->
+    <section class="panel is-active" data-panel="principal">
+      <div class="master">
+        <button class="switch on" id="masterSwitch" aria-label="Interruptor maestro">
+          <span class="knob"></span>
+        </button>
+        <div class="master-label">
+          <span class="master-state" id="masterState">ACTIVADO</span>
+          <span class="master-hint" id="masterHint">Decoy está protegiendo tu navegación</span>
+        </div>
+      </div>
+
+      <div class="card site-card">
+        <div class="card-head">
+          <span class="card-title">SITIO ACTUAL</span>
+          <span class="pill" id="sitePill">protegido</span>
+        </div>
+        <div class="site-domain" id="siteDomain">—</div>
+        <div class="site-sub" id="siteSub">Analizando…</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-ico">🛡️</span>
+          <span class="stat-num" id="stTrackers">0</span>
+          <span class="stat-lbl">Rastreadores bloqueados</span>
+        </div>
+        <div class="stat">
+          <span class="stat-ico">🎭</span>
+          <span class="stat-num" id="stDecoys">0</span>
+          <span class="stat-lbl">Señuelos entregados</span>
+        </div>
+        <div class="stat">
+          <span class="stat-ico">🍪</span>
+          <span class="stat-num" id="stCookies">0</span>
+          <span class="stat-lbl">Cookies neutralizadas</span>
+        </div>
+      </div>
+
+      <div class="card deceit">
+        <div class="card-head">
+          <span class="card-title">RESUMEN DE ENGAÑO</span>
+          <span class="deceit-flag" id="deceitFlag">activo</span>
+        </div>
+        <div class="deceit-line">
+          <span class="deceit-ico">🎭</span>
+          <span class="deceit-txt">Has entregado <strong id="dcDecoys">0</strong> identidades falsas a rastreadores</span>
+        </div>
+        <div class="deceit-line">
+          <span class="deceit-ico">🍪</span>
+          <span class="deceit-txt">Se han engañado y neutralizado <strong id="dcCookies">0</strong> cookies de seguimiento</span>
+        </div>
+        <div class="deceit-bar"><span class="deceit-fill" id="deceitFill"></span></div>
+        <div class="deceit-total" id="deceitTotal">0 intentos de recolección desviados en total</div>
+      </div>
+
+      <div class="ticker" id="ticker">
+        <span class="ticker-dot"></span>
+        <span id="tickerText">Sistema de monitoreo en tiempo real activo</span>
+      </div>
+
+      <div class="support">
+        <button class="support-btn" id="supportBtn" title="Apoyar el desarrollo de Decoy (opcional)">
+          <span class="support-heart">❤</span>
+          <span>Apoyar a Decoy</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ---------- SITIOS SEGUROS ---------- -->
+    <section class="panel" data-panel="sitios">
+      <p class="panel-intro">En los sitios de confianza Decoy <strong>no interviene</strong>: tus datos reales viajan sin alteración.</p>
+      <div class="row">
+        <input type="text" id="wlInput" class="input" placeholder="ejemplo.com" />
+        <button class="btn" id="wlAdd">Agregar</button>
+      </div>
+      <button class="btn btn-ghost btn-block" id="wlAddCurrent">+ Agregar sitio actual</button>
+      <ul class="list" id="wlList"></ul>
+      <div class="empty" id="wlEmpty">No hay sitios de confianza todavía.</div>
+    </section>
+
+    <!-- ---------- TRANSPARENCIA ---------- -->
+    <section class="panel" data-panel="transparencia">
+      <div class="filters">
+        <select class="select" id="fSite"><option value="">Todos los sitios</option></select>
+        <select class="select" id="fType">
+          <option value="">Todo tipo</option>
+          <option value="analitica">Analítica</option>
+          <option value="publicidad">Publicidad</option>
+          <option value="fingerprinting">Fingerprinting</option>
+          <option value="geolocalizacion">Geolocalización</option>
+          <option value="cookie">Cookie de terceros</option>
+          <option value="señuelo">Señuelo</option>
+        </select>
+        <button class="btn btn-mini" id="logClear" title="Limpiar registro">Limpiar</button>
+      </div>
+      <ul class="log" id="logList"></ul>
+      <div class="empty" id="logEmpty">Aún no hay actividad registrada.</div>
+    </section>
+
+    <!-- ---------- MIS DATOS ---------- -->
+    <section class="panel" data-panel="datos">
+      <p class="panel-intro">Estos son los datos que Decoy usa como base para fabricar señuelos.</p>
+
+      <div class="segmented" id="modeSeg">
+        <button class="seg" data-mode="random">Aleatorio por sitio</button>
+        <button class="seg" data-mode="fixed">Datos fijos</button>
+      </div>
+
+      <div class="field"><label>Nombre</label><input class="input" id="dName" type="text" /></div>
+      <div class="field"><label>Email</label><input class="input" id="dEmail" type="email" /></div>
+      <div class="field"><label>Teléfono</label><input class="input" id="dPhone" type="tel" /></div>
+      <div class="field row2">
+        <div><label>Ciudad</label><input class="input" id="dCity" type="text" /></div>
+        <div><label>Código postal</label><input class="input" id="dPostal" type="text" /></div>
+      </div>
+      <div class="field"><label>Fecha de nacimiento</label><input class="input" id="dBirth" type="date" /></div>
+
+      <div class="row">
+        <button class="btn btn-block" id="dSave">Guardar</button>
+        <button class="btn btn-ghost" id="dRegen" title="Regenerar todos los señuelos">⟳ Regenerar</button>
+      </div>
+
+      <div class="card preview">
+        <div class="card-head">
+          <span class="card-title">VISTA PREVIA · <span id="pvDomain">sitio actual</span></span>
+        </div>
+        <div class="preview-grid" id="previewGrid"></div>
+        <div class="preview-note" id="previewNote"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bottombar">
+    <span class="ver">v1.0.0</span>
+    <button class="link" id="openOptions">Configuración avanzada ↗</button>
+  </footer>
+
+  <script src="identity.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
